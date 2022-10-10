@@ -1,6 +1,3 @@
-# Introduction
-**AMT-Carfleet** est une application de désérialisation de données pour le projet [Carfleet](https://www.carfleet.ch/). Ce travail est réalisé dans le cadre d'un laboratoire du module AMT du Bachelor Informatique est Systèmes de Communication.
-
 Ce document est le manuel technique de l'application. Il explique les différents choix d'implémentations prises au cours du développement.
 
 # Librairies utilisés
