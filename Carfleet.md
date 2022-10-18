@@ -1,5 +1,17 @@
 Ce document est le manuel technique de l'application. Il explique les différents choix d'implémentations prises au cours du développement.
 
+# Choix d'implémentation
+## Structure
+Nous avons modélisé la structure des JSON en entier, donnant une classe à chaque objet/tableau. Cela nous permet d'avoir une plus grande flexibilité si la structure des données venais à changer dans le futur.
+
+La classe _Data_ est générique, spécifiant une classe de la hiérarchie _Item_. Elle précise la structure interne des données contenus dans le tableau de _Board_. _UpperItem_ correspond à la structure englobante dans le JSON Driver et _LowerItem_ la structure items et subitems dans le Json Car et Driver respectivement.
+
+## Entity
+Les données sérialisées sont stockées dans des classes Driver et Car qui hérite de la même classe Entity pour factoriser les attributs communs _account_id_ et permettre le polymorphisme des les données traitées.
+
+## Factory
+Nous utilisons le design pattern Factory pour la création des entités. Le raisonnement est que cela nous permet d'éviter le couplage entre notre structure et la désérialisation en tant que tel. Les tests effectués comme vérifier la structure du JSON ne sont pas contenus dans la hiérarchie.
+
 # Librairies utilisés
 Les données fournies par l'API graph ql sont au format JSON et la librairie standard Java ne supporte que la désérialisation d'_ObjectStream_. L'objectif du laboratoire n'étant pas de concevoir un parseur JSON, nous allons utiliser une librairie de sérialisation JSON.
 
